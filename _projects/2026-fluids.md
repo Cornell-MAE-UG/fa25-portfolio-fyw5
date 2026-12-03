@@ -3,22 +3,19 @@ layout: default
 title: Fluid Mechanics Dissection (FMD)
 ---
 
-# Fluid Mechanics Dissection: [DEVICE NAME]
+# Fluid Mechanics WeedWacker Dissection
 
-**Course:** [Course number and name]
-**Team:** [Your name], [Teammate 1], [Teammate 2], [Teammate 3]
-**Status:** In progress
+**Course:** MAE 3230
 
 ## Overview
 
-For our fluid mechanics dissection, we are taking apart a **[DEVICE NAME]** to study how it moves, pumps, or controls fluid.
+For our fluid mechanics dissection, we are taking apart a WeedWacker!
 
 ## What we plan to investigate
 
 - How fluid enters, moves through, and leaves the device
 - The main components involved (for example: pump, impeller, nozzle, valves, seals)
-- The fluid mechanics principles behind how it works (for example: pressure differences, Bernoulli's equation, conservation of mass)
-
+- The fluid mechanics principles behind how it works
 ## Progress
 
 *This page will be updated with photos, analysis, and our final video as the project goes on.*
