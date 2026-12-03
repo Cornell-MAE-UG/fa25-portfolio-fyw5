@@ -4,7 +4,7 @@ title: "Fluid Mechanics Dissection: Weed Wacker"
 math: true
 description: "MAE 3230 - Introductory Fluid Mechanics"
 technologies: [Fluid Mechanics]
-image: fluidst.png
+image: /assets/images/fluidst.png
 ---
 ## Table of Contents
 - [Overview](#overview) — The device and what we plan to study
