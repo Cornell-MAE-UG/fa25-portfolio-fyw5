@@ -1,0 +1,270 @@
+---
+layout: project
+title: "Torque Wrench Design"
+math: true
+description: "MAE 3270 - Mechanics of Engineering Materials"
+technologies: [MATLAB, Autodesk Fusion, ANSYS, Granta EduPack]
+image: "/assets/images/torque-wrench-cad.png"
+---
+## Table of Contents
+- [Overview](#overview) — Project goals and design requirements
+- [Baseline Design](#baseline-design) — Hand calculations and FEM of the provided M42 steel design
+- [My Design](#my-design) — Material selection, CAD, and FEM of my improved design
+- [Reflection](#reflection) — Next steps and lifelong learning
+- [MATLAB Code](#matlab-code) — Hand calculation script
+
+# Overview
+
+For the final MAE 3270 project, we were tasked to design a non-ratcheting, 3/8 inch drive horizontally indicating torque wrench rated for 600 in-lbf. Some skills used for this project are ANSYS, hand calculations, and CAD.
+
+First, I did hand calculations to find a material and geometry that meets the following requirements:
+
+- Attain a deflection of at least **1 inch** at the rated torque of 600 in-lbf
+- Safety factor of **X<sub>o</sub> = 2** for yield or brittle failure
+- Safety factor of **X<sub>K</sub> = 2** for crack growth from an assumed crack of depth 0.04 in (1 mm)
+- Fatigue stress safety factor of **X<sub>S</sub> = 1.5** for a fully reversed torque of ±600 in-lbf for 10⁵ cycles
+
+---
+
+# Baseline Design
+
+## Results
+
+### Hand Calculations
+
+First, I did the hand calculations for the baseline design, which was an M42 steel handle with dimensions L = 16 in, h = 0.45 in and b = 0.5 in. I solved for the maximum normal stress and load point deflection using a MATLAB script:
+
+![Baseline MATLAB Output]({{ "/assets/images/baseline-matlab-output.png" | relative_url }}){: style="max-width:100%; width:500px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Baseline Hand Calculation Results</p>
+
+As seen in the results, the baseline fails in deflection and in the safety factor for crack growth. The notable results are:
+
+- **Load point deflection:** 0.421 in
+- **Max normal stress:** 35.56 ksi
+
+### FEM (ANSYS)
+
+To analyze further, I imported the baseline model into ANSYS. The upper 0.4 in of the drive was fixed, and a lateral force of P = 600/16 = 37.5 lbf was applied at L = 16 in.
+
+![Baseline Normal Stress]({{ "/assets/images/baseline-fem-stress.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Baseline Normal Stress (X Axis) with Probes Along the Handle</p>
+
+![Baseline Total Deformation]({{ "/assets/images/baseline-fem-deformation.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Baseline Total Deformation</p>
+
+| | Hand Calculation | FEM | Difference |
+|---|---|---|---|
+| Max normal stress (anywhere) | 35.56 ksi | 73.8 ksi / −71.2 ksi | +108% |
+| Normal stress along handle (x ≈ 0.4 in) | 34.7 ksi | 34.9 ksi | ≈ 1% |
+| Load point deflection | 0.421 in | 0.465 in | +10.4% |
+
+## Questions
+
+**1. How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?**
+
+The hand calculation gives a maximum normal stress of 35.56 ksi, while the FEM maximum normal stress is 73.8 ksi in tension and −71.2 ksi in compression, which is approximately twice as large. However, this makes sense, as these peaks occur at the corners where the drive meets the handle. Beam theory simplifies the problem by treating the handle as a uniform beam built into a rigid wall, so it misses this stress concentration. Away from the corner, the FEM results are within a reasonable range of the hand calculations. About 0.4 in from the drive center, the FEM gives 34.9 ksi, compared with 34.7 ksi from $$\sigma = \frac{6P(L-x)}{bh^2}$$, a difference of about 1%. Moving along the handle, the FEM stress decreases (34.9 → 34.0 → 33.3 ksi) as the bending moment decreases, which aligns with what we would expect.
+
+**2. How do the FEM and hand calculated displacements compare? If they differ, why?**
+
+The FEM load point deflection of 0.465 in is about 10% higher than the hand calculation value of 0.421 in. The hand calculation assumes the handle is perfectly clamped at the drive center, with zero rotation at the root. In the FEM, only the upper 0.4 in of the drive is fixed, so the lower part of the drive and the handle material around it deform locally, leading to a larger displacement.
+
+---
+
+# My Design
+
+My final design is a **15-5PH stainless steel (H1025)** handle with **L = 22 in, h = 0.425 in and b = 0.45 in**.
+
+## CAD Model
+
+![CAD Model with Key Dimensions]({{ "/assets/images/torque-wrench-cad.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">CAD Model with Key Dimensions</p>
+
+## Material Selection
+
+To choose my material, I started with the baseline to see why it failed. The M42 steel only deflected 0.421 in and had a crack-growth safety factor of 1.06 because of its low fracture toughness. Since
+
+$$\delta = \frac{2\sigma L^2}{3Eh}$$
+
+and the stress doesn't depend on L, I knew I needed a tougher material with a high allowable stress compared to its stiffness, and that I could lengthen the handle to get more deflection without raising the stress.
+
+Using Granta, I looked for a material that also had good corrosion resistance, recyclability, low cost and decent machinability. I chose 15-5PH stainless steel in the H1025 condition. It has high fracture toughness, excellent corrosion resistance and a low price, and it's recyclable. With this material, fatigue became the limiting requirement instead of crack growth. I put the properties into my MATLAB script and iterated the dimensions, ending with L = 22 in, h = 0.425 in and b = 0.45 in.
+
+The relevant mechanical properties from Granta are listed below (conservative ends of each range):
+
+| Property | Value |
+|---|---|
+| Young's Modulus, E | 30 × 10⁶ psi |
+| Poisson's Ratio, ν | 0.275 |
+| Yield Strength | 143 ksi |
+| Fracture Toughness, K<sub>IC</sub> | 90.2 ksi√in |
+| Fatigue Strength (10⁵ cycles, R = −1) | 73 ksi (lower bound of Granta S-N curve) |
+| Density | 0.283 lb/in³ |
+
+![Granta S-N Curve for 15-5PH H1025]({{ "/assets/images/granta-sn-curve.png" | relative_url }}){: style="max-width:100%; width:600px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Granta Fatigue Strength Model for 15-5PH H1025</p>
+
+![Final Design MATLAB Output]({{ "/assets/images/final-matlab-output.png" | relative_url }}){: style="max-width:100%; width:500px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Final Design Hand Calculation Results</p>
+
+| Requirement | Baseline | My Design | Required |
+|---|---|---|---|
+| Load point deflection | 0.421 in ✗ | 1.121 in ✓ | ≥ 1 in |
+| Max normal stress | 35.56 ksi | 44.29 ksi | — |
+| Strength safety factor | 10.41 ✓ | 3.23 ✓ | ≥ 2 |
+| Crack growth safety factor | 1.06 ✗ | 5.13 ✓ | ≥ 2 |
+| Fatigue safety factor | 4.22 ✓ | 1.65 ✓ | ≥ 1.5 |
+
+## Loads and Boundary Conditions
+
+![Loads and Boundary Conditions]({{ "/assets/images/final-fem-loads-bcs.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Loads and Boundary Conditions</p>
+
+- **Fixed support:** zero displacement on the upper 0.4 in of the drive
+- **Force:** P = 600/22 = 27.27 lbf applied laterally on the end face of the handle, 22 in from the drive center
+
+## FEM Results
+
+![Final Design Normal Stress]({{ "/assets/images/final-fem-stress.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Normal Stress Contour of Final Design</p>
+
+![Final Design Total Deformation]({{ "/assets/images/final-fem-deformation.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Total Deformation of Final Design</p>
+
+[FILL IN: FEM max normal stress, stress along handle, load point deflection, % differences, and sensitivity = deflection / 600 in-lbf]
+
+## Weight, Cost and Environmental Factors
+
+My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because of the longer 22 in handle, but still light enough to handle comfortably. At $3.17/lb, the material cost is about $3.77, lower than the $6.26 of the M42 baseline. 15-5PH is recyclable, so the wrench can be reclaimed as stainless scrap at the end of its life. Its resistance to fresh-water corrosion is rated excellent, so the tool needs no plating or coating to resist rust in a shop environment. Its machinability is rated average, comparable to the baseline M42, so it can be produced with standard machining processes without the tooling cost and slow cutting speeds of a material like titanium.
+
+| Factor | Value |
+|---|---|
+| Weight | 1.19 lb |
+| Material cost | $3.77 |
+| Recyclable | Yes |
+| Fresh water corrosion resistance | Excellent |
+| Machinability | Average |
+
+---
+
+# Reflection
+
+<details markdown="1">
+<summary><strong>1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</strong></summary>
+
+[FILL IN]
+
+</details>
+
+<details markdown="1">
+<summary><strong>2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?</strong></summary>
+
+[FILL IN]
+
+</details>
+
+<details markdown="1">
+<summary><strong>3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?</strong></summary>
+
+[FILL IN]
+
+</details>
+
+<details markdown="1">
+<summary><strong>4. Why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?</strong></summary>
+
+[FILL IN]
+
+</details>
+
+---
+
+# MATLAB Code
+
+<details markdown="1">
+<summary><strong>Click to view my MATLAB design script</strong></summary>
+
+```matlab
+% MAE 3270 Final HW, Hand Calc Script
+name = '15-5PH Stainless Steel, H1025';  % material name
+M = 600;                                % max torque (in-lbf)
+L = 22;                                 % length from drive to where load applied (inches)
+h = 0.425;                              % width
+b = 0.45;                               % thickness
+E = 30.E6;                              % Young's modulus (psi), high end 
+nu = 0.275;                             % Poisson's ratio
+su = 143.E3;                            % yield strength, ductile material (psi), low end
+KIC = 90.2E3;                           % fracture toughness (psi sqrt(in)), low end
+sfatigue = 73.E3;                       % fatigue strength est from graph
+rho = 0.283;                            % pound per cubic inch, avg
+cost = 3.17;                            % dollars per pound, avf
+recyclable = 'yes';                     % from database
+fresh_water_resistance = 'excellent';   % from database
+machinability = 'average';              % from database
+
+a = 0.04;                               % assumed crack depth (inches)
+F = 1.12;                               % edge crack geometry factor
+
+% Calculations
+P = M/L;                                % lateral load at handle (lbf)
+I = b*h^3/12;                           % area moment of inertia (in^4)
+c = h/2;                                % distance to outer fiber (in)
+
+sigma_max = M*c/I;                      % max normal stress (psi)
+delta = P*L^3/(3*E*I);                  % load point deflection (in)
+
+KI = F*sigma_max*sqrt(pi*a);            % stress intensity factor (psi sqrt(in))
+
+X_o = su/sigma_max;                     % safety factor for strength
+X_K = KIC/KI;                           % safety factor for crack growth
+X_S = sfatigue/sigma_max;               % safety factor for fatigue
+
+weight = rho*b*h*L;                     % lb
+material_cost = weight*cost;            % dollars
+
+% Outputs
+fail = ' (fails this criterion)';
+
+fprintf('%s\n\n', name);
+
+fprintf('Stress and deflection analysis\n');
+if delta < 1
+    fprintf('load point deflection = %.3f in%s\n', delta, fail);
+else
+    fprintf('load point deflection = %.3f in\n', delta);
+end
+fprintf('max normal stress = %.2f ksi\n\n', sigma_max/1e3);
+
+fprintf('Safety factor results\n');
+if X_o < 2
+    fprintf('safety factor for strength = %.2f%s\n', X_o, fail);
+else
+    fprintf('safety factor for strength = %.2f\n', X_o);
+end
+if X_K < 2
+    fprintf('safety factor for crack growth = %.2f%s\n', X_K, fail);
+else
+    fprintf('safety factor for crack growth = %.2f\n', X_K);
+end
+if X_S < 1.5
+    fprintf('safety factor for fatigue = %.2f%s\n\n', X_S, fail);
+else
+    fprintf('safety factor for fatigue = %.2f\n\n', X_S);
+end
+
+fprintf('Environmental and economic factors\n');
+fprintf('weight = %.2f lb\n', weight);
+fprintf('material cost = %.2f\n', material_cost);
+fprintf('Recyclable, %s\n', recyclable);
+fprintf('Resistance to fresh water corrosion, %s\n', fresh_water_resistance);
+fprintf('machinability rating, %s\n', machinability);
+
+% Requirements check
+% deflection >= 1 in, X_o >= 2 (strength), X_K >= 2 (crack growth), X_S >= 1.5 (fatigue)
+if delta >= 1 && X_o >= 2 && X_K >= 2 && X_S >= 1.5
+    fprintf('\nSUCCESS: design meets all requirements\n');
+else
+    fprintf('\nFAIL: design does not meet all requirements\n');
+end
+```
+
+</details>
