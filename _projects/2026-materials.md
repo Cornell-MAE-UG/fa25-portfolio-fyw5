@@ -14,6 +14,10 @@ tr:nth-child(even) td { background: #f8f9fb; }
 details { border: 1px solid #cfd4dc; border-radius: 6px; padding: 0.6em 1em; margin: 0.8em 0; }
 details[open] summary { margin-bottom: 0.6em; }
 summary { cursor: pointer; }
+<script>
+window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </style>
 
 ## Table of Contents
@@ -26,9 +30,7 @@ summary { cursor: pointer; }
 # Overview
 
 For the final MAE 3270 project, we were tasked to design a non-ratcheting, 3/8 inch drive horizontally indicating torque wrench rated for 600 in-lbf. Some skills used for this project are ANSYS, hand calculations, and CAD.
-
-First, I did hand calculations to find a material and geometry that meets the following requirements:
-
+The requirements are:
 - Attain a deflection of at least **1 inch** at the rated torque of 600 in-lbf
 - Safety factor of **X<sub>o</sub> = 2** for yield or brittle failure
 - Safety factor of **X<sub>K</sub> = 2** for crack growth from an assumed crack of depth 0.04 in (1 mm)
