@@ -174,28 +174,28 @@ My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because
 <details markdown="1">
 <summary><strong>1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</strong></summary>
  
-If I were actually going to sell this wrench, I'd think about a lot more than stress and deflection. For safety, I'd add a fillet where the drive meets the handle, since my FEM showed that's where the stress peaks, and I'd make sure the scale is easy to read so people don't over-tighten bolts. I'd also want the wrench to wear out in a noticeable way before it becomes unsafe. Economically, I'd look at the full manufacturing cost, including machining time, heat treatment, calibration for every wrench, and how the price compares to other torque wrenches. Environmentally, 15-5PH is recyclable, but I'd also consider the energy used in making and heat treating stainless steel, and I'd want the wrench to last a long time so it doesn't get thrown away. For aesthetics and ergonomics, I'd add a comfortable grip, make the wrench feel balanced, and give it a clean finish.
+If I were actually going to sell this wrench, I'd think about a lot more than stress and deflection. For safety, I'd add a fillet where the drive meets the handle, since my FEM showed that's where the stress peaks. I'd also want the wrench to wear out in a noticeable way before it becomes unsafe. Economically, I'd look at the full manufacturing cost, including machining time, heat treatment, calibration for every wrench, and how the price compares to other torque wrenches. Environmentally, 15-5PH is recyclable, but I'd also consider the energy used in making and heat treating stainless steel, and I'd want the wrench to last a long time so it doesn't get thrown away. For aesthetics and ergonomics, I'd add a comfortable grip, make the wrench feel balanced, and give it a clean finish.
  
 </details>
  
 <details markdown="1">
 <summary><strong>2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?</strong></summary>
  
-Right now my design is basically a bar with a drive on it, so there's a lot I'd need to learn to make it a real product. I'd need to understand torque tool standards like ASME B107 and ISO 6789, and how torque wrenches are calibrated and tested for accuracy. I'd also need to learn more about manufacturing: how the handle and drive would actually be machined and heat treated, GD&T and tolerancing, and how to estimate the full production cost, not just the raw material price. Finally, I'd want experience with physical prototyping and fatigue testing to check that the wrench lasts as long as my calculations say it will.
+Right now, my design is basically just a bar with a drive on it, so there's a lot I'd need to learn to make it a real product. Some thing that would be helpful would be knowing how the wrench would actually be machined and what tolerancing is needed, how that effects the cost of the wrench beyond just material, testing to make sure the wrench holds up to our simulations.
  
 </details>
  
 <details markdown="1">
 <summary><strong>3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?</strong></summary>
  
-I would start with primary sources like the published standards for torque tools, engineering handbooks, and material datasheets from suppliers. I would also talk to people with hands-on experience, like machinists, manufacturing engineers, and senior engineers, since they know what's actually easy or hard to make. Supplier application engineers would be helpful for questions about specific materials or heat treatments. I'd also buy and take apart existing torque wrenches to see how they're built, and build and test my own prototypes, since testing catches things that analysis misses.
+I think a good place to start would be colleagues / connections you have in your network that could help you. For instance, at Cornell there are office hours, a bunch of engineers from all disciplines, and professors that count as resources you can use. Another way would be referencing textbooks, handbooks, etc. from written sources.
  
 </details>
  
 <details markdown="1">
 <summary><strong>4. Why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?</strong></summary>
  
-This project showed me that a design that passes every hand calculation can still have problems you don't expect, like the stress concentration at the drive that only showed up in the FEM. Materials, software, and standards keep changing, and every new project brings something I haven't seen before, so I can't rely only on what I learned in class. I plan to keep learning by working on hands-on projects through project teams and personal projects, asking questions of more experienced engineers, and keeping up with new tools and standards in my field.
+Lifelong learning is essential for an engineer because there are always new things to learn and assumptions to question. From this assignment, something I learned was that the assumptions we made to simplify the problem when doing hand calcs lead to differences in the simulation. Throughout my career, I hope to always be curious, ask the "why" questions, and have an open mind. No scientific discovery was ever made by staying complacent but by continuing to ask questions!
  
 </details>
 
