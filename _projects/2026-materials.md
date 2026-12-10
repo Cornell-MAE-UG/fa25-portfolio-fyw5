@@ -14,10 +14,6 @@ tr:nth-child(even) td { background: #f8f9fb; }
 details { border: 1px solid #cfd4dc; border-radius: 6px; padding: 0.6em 1em; margin: 0.8em 0; }
 details[open] summary { margin-bottom: 0.6em; }
 summary { cursor: pointer; }
-<script>
-window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] } };
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </style>
 
 ## Table of Contents
@@ -77,7 +73,7 @@ To analyze further, I imported the baseline model into ANSYS. The upper 0.4 in o
 
 **1. How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?**
 
-The hand calculation gives a maximum normal stress of 35.56 ksi, while the FEM maximum normal stress is 73.8 ksi in tension and −71.2 ksi in compression, which is approximately twice as large. However, this makes sense, as these peaks occur at the corners where the drive meets the handle. Beam theory simplifies the problem by treating the handle as a uniform beam built into a rigid wall, so it misses this stress concentration. Away from the corner, the FEM results are within a reasonable range of the hand calculations. About 0.4 in from the drive center, the FEM gives 34.9 ksi, compared with 34.7 ksi from $$\sigma = \frac{6P(L-x)}{bh^2}$$, a difference of about 1%. Moving along the handle, the FEM stress decreases (34.9 → 34.0 → 33.3 ksi) as the bending moment decreases, which aligns with what we would expect.
+The hand calculation gives a maximum normal stress of 35.56 ksi, while the FEM maximum normal stress is 73.8 ksi in tension and −71.2 ksi in compression, which is approximately twice as large. However, this makes sense, as these peaks occur at the corners where the drive meets the handle. Beam theory simplifies the problem by treating the handle as a uniform beam built into a rigid wall, so it misses this stress concentration. Away from the corner, the FEM results are within a reasonable range of the hand calculations. About 0.4 in from the drive center, the FEM gives 34.9 ksi, compared with 34.7 ksi from σ = 6P(L − x) / (bh²), a difference of about 1%. Moving along the handle, the FEM stress decreases (34.9 → 34.0 → 33.3 ksi) as the bending moment decreases, which aligns with what we would expect.
 
 **2. How do the FEM and hand calculated displacements compare? If they differ, why?**
 
@@ -96,7 +92,7 @@ My final design is a **15-5PH stainless steel (H1025)** handle with **L = 22 in,
 
 ## Material Selection
 
-To choose my material, I started with the baseline to see why it failed. The M42 steel only deflected 0.421 in and had a crack-growth safety factor of 1.06 because of its low fracture toughness. Since $$\sigma = \frac{6P(L-x)}{bh^2}$$ and the stress doesn't depend on L, I knew I needed a tougher material with a high allowable stress compared to its stiffness, and that I could lengthen the handle to get more deflection without raising the stress.
+To choose my material, I started with the baseline to see why it failed. The M42 steel only deflected 0.421 in and had a crack-growth safety factor of 1.06 because of its low fracture toughness. Since δ = 2σL² / (3Eh) and the stress doesn't depend on L, I knew I needed a tougher material with a high allowable stress compared to its stiffness, and that I could lengthen the handle to get more deflection without raising the stress.
 
 Using Granta, I looked for a material that also had good corrosion resistance, recyclability, low cost and decent machinability. I chose 15-5PH stainless steel in the H1025 condition. It has high fracture toughness, excellent corrosion resistance and a low price, and it's recyclable. With this material, fatigue became the limiting requirement instead of crack growth. I put the properties into my MATLAB script and iterated the dimensions, ending with L = 22 in, h = 0.425 in and b = 0.45 in.
 
@@ -147,7 +143,7 @@ The relevant mechanical properties from Granta are listed below (conservative en
 | Normal stress along handle (x ≈ 0.5 in) | 43.3 ksi | 43.3 ksi | ≈ 0% |
 | Load point deflection | 1.121 in | 1.186 in | +5.8% |
  
-**Maximum normal stress:** The FEM maximum normal stress is 97.5 ksi in tension and −88.3 ksi in compression, at the sharp corners where the drive meets the handle. Just like the baseline, this is a stress concentration that beam theory doesn't capture. Since the corner is perfectly sharp, it is also a singularity, so the peak depends on the mesh. My final model used a finer mesh than the baseline, which is part of why the peak is higher here. Away from the corner, the FEM matches the hand calculation well: about 0.5 in from the drive center, the FEM gives 43.3 ksi, which matches $$\sigma = \frac{6P(L-x)}{bh^2} \approx 43.3$$ ksi. Moving along the handle, the stress decreases (43.3 → 42.8 → 42.3 → 41.7 → 41.2 ksi) as the bending moment decreases. In a real wrench, a fillet at the drive-handle junction would bring the peak down to a finite value, and adding one would be the next design iteration.
+**Maximum normal stress:** The FEM maximum normal stress is 97.5 ksi in tension and −88.3 ksi in compression, at the sharp corners where the drive meets the handle. Just like the baseline, this is a stress concentration that beam theory doesn't capture. Since the corner is perfectly sharp, it is also a singularity, so the peak depends on the mesh. My final model used a finer mesh than the baseline, which is part of why the peak is higher here. Away from the corner, the FEM matches the hand calculation well: about 0.5 in from the drive center, the FEM gives 43.3 ksi, which matches σ = 6P(L − x) / (bh²) ≈ 43.3 ksi. Moving along the handle, the stress decreases (43.3 → 42.8 → 42.3 → 41.7 → 41.2 ksi) as the bending moment decreases. In a real wrench, a fillet at the drive-handle junction would bring the peak down to a finite value, and adding one would be the next design iteration.
  
 **Load point deflection:** The FEM load point deflection is 1.186 in, about 6% higher than the hand calculation of 1.121 in, and it meets the 1 in requirement. Like the baseline, the FEM is higher because only the upper 0.4 in of the drive is fixed, so the drive and the material around it deform a little and let the root of the handle rotate.
  
