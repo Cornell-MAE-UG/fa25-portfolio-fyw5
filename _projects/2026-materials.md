@@ -134,13 +134,32 @@ The relevant mechanical properties from Granta are listed below (conservative en
 
 ## FEM Results
 
+
+![Loads and Boundary Conditions]({{ "/assets/images/final-fem-loads-bcs.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Loads and Boundary Conditions</p>
+ 
+- **Fixed support:** zero displacement on the upper 0.4 in of the drive
+- **Force:** P = 600/22 = 27.27 lbf applied laterally on the end face of the handle, 22 in from the drive center
+ 
+## FEM Results
+ 
 ![Final Design Normal Stress]({{ "/assets/images/final-fem-stress.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
 <p style="text-align:center; font-style:italic;">Normal Stress Contour of Final Design</p>
-
+ 
 ![Final Design Total Deformation]({{ "/assets/images/final-fem-deformation.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
 <p style="text-align:center; font-style:italic;">Total Deformation of Final Design</p>
-
-[FILL IN: FEM max normal stress, stress along handle, load point deflection, % differences, and sensitivity = deflection / 600 in-lbf]
+ 
+| | Hand Calculation | FEM | Difference |
+|---|---|---|---|
+| Max normal stress (anywhere) | 44.29 ksi | 97.5 ksi / −88.3 ksi | +120% |
+| Normal stress along handle (x ≈ 0.5 in) | 43.3 ksi | 43.3 ksi | ≈ 0% |
+| Load point deflection | 1.121 in | 1.186 in | +5.8% |
+ 
+**Maximum normal stress:** The FEM maximum normal stress is 97.5 ksi in tension and −88.3 ksi in compression, at the sharp corners where the drive meets the handle. Just like the baseline, this is a stress concentration that beam theory doesn't capture. Since the corner is perfectly sharp, it is also a singularity, so the peak depends on the mesh. My final model used a finer mesh than the baseline, which is part of why the peak is higher here. Away from the corner, the FEM matches the hand calculation well: about 0.5 in from the drive center, the FEM gives 43.3 ksi, which matches $$\sigma = \frac{6P(L-x)}{bh^2} \approx 43.3$$ ksi. Moving along the handle, the stress decreases (43.3 → 42.8 → 42.3 → 41.7 → 41.2 ksi) as the bending moment decreases. In a real wrench, a fillet at the drive-handle junction would bring the peak down to a finite value, and adding one would be the next design iteration.
+ 
+**Load point deflection:** The FEM load point deflection is 1.186 in, about 6% higher than the hand calculation of 1.121 in, and it meets the 1 in requirement. Like the baseline, the FEM is higher because only the upper 0.4 in of the drive is fixed, so the drive and the material around it deform a little and let the root of the handle rotate.
+ 
+**Sensitivity:** The sensitivity of my wrench is 1.186 in / 600 in-lbf ≈ **1.98 × 10⁻³ in per in-lbf**, compared with 0.465 in / 600 in-lbf ≈ 7.75 × 10⁻⁴ in per in-lbf for the baseline. That makes my design about 2.5 times more sensitive, so it's easier to read.
 
 ## Weight, Cost and Environmental Factors
 
@@ -160,30 +179,30 @@ My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because
 
 <details markdown="1">
 <summary><strong>1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</strong></summary>
-
-[FILL IN]
-
+ 
+If I were actually going to sell this wrench, I'd think about a lot more than stress and deflection. For safety, I'd add a fillet where the drive meets the handle, since my FEM showed that's where the stress peaks, and I'd make sure the scale is easy to read so people don't over-tighten bolts. I'd also want the wrench to wear out in a noticeable way before it becomes unsafe. Economically, I'd look at the full manufacturing cost, including machining time, heat treatment, calibration for every wrench, and how the price compares to other torque wrenches. Environmentally, 15-5PH is recyclable, but I'd also consider the energy used in making and heat treating stainless steel, and I'd want the wrench to last a long time so it doesn't get thrown away. For aesthetics and ergonomics, I'd add a comfortable grip, make the wrench feel balanced, and give it a clean finish.
+ 
 </details>
-
+ 
 <details markdown="1">
 <summary><strong>2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?</strong></summary>
-
-[FILL IN]
-
+ 
+Right now my design is basically a bar with a drive on it, so there's a lot I'd need to learn to make it a real product. I'd need to understand torque tool standards like ASME B107 and ISO 6789, and how torque wrenches are calibrated and tested for accuracy. I'd also need to learn more about manufacturing: how the handle and drive would actually be machined and heat treated, GD&T and tolerancing, and how to estimate the full production cost, not just the raw material price. Finally, I'd want experience with physical prototyping and fatigue testing to check that the wrench lasts as long as my calculations say it will.
+ 
 </details>
-
+ 
 <details markdown="1">
 <summary><strong>3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?</strong></summary>
-
-[FILL IN]
-
+ 
+I would start with primary sources like the published standards for torque tools, engineering handbooks, and material datasheets from suppliers. I would also talk to people with hands-on experience, like machinists, manufacturing engineers, and senior engineers, since they know what's actually easy or hard to make. Supplier application engineers would be helpful for questions about specific materials or heat treatments. I'd also buy and take apart existing torque wrenches to see how they're built, and build and test my own prototypes, since testing catches things that analysis misses.
+ 
 </details>
-
+ 
 <details markdown="1">
 <summary><strong>4. Why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?</strong></summary>
-
-[FILL IN]
-
+ 
+This project showed me that a design that passes every hand calculation can still have problems you don't expect, like the stress concentration at the drive that only showed up in the FEM. Materials, software, and standards keep changing, and every new project brings something I haven't seen before, so I can't rely only on what I learned in class. I plan to keep learning by working on hands-on projects through project teams and personal projects, asking questions of more experienced engineers, and keeping up with new tools and standards in my field.
+ 
 </details>
 
 ---
