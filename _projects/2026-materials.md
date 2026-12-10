@@ -4,7 +4,7 @@ title: "Torque Wrench Design"
 math: true
 description: "MAE 3270 - Mechanics of Engineering Materials"
 technologies: [MATLAB, Autodesk Fusion, ANSYS, Granta EduPack]
-image: "/assets/images/torque-wrench-cad.png"
+image: "/assets/images/a.png"
 ---
 <style>
 table { border-collapse: collapse; margin: 1.2em auto; }
@@ -83,18 +83,22 @@ The FEM load point deflection of 0.465 in is about 10% higher than the hand calc
 
 # My Design
 
-My final design is a **15-5PH stainless steel (H1025)** handle with **L = 22 in, h = 0.425 in and b = 0.45 in**.
+My final design is a **15-5PH stainless steel (H1025)** handle with **L = 22 in, h = 0.425 in and b = 0.45 in**, as well as the same 3/8 in x 3/8 in driver, with drive height = 0.50 in, and clamped height = 0.40, and corner fillet radius = 0.05 in.
 
 ## CAD Model
 
-![CAD Model with Key Dimensions]({{ "/assets/images/torque-wrench-cad.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+![CAD Model Overview]({{ "/assets/images/full-wrench-cad.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">CAD Model Overview</p>
+
+![CAD Model with Key Dimensions]({{ "/assets/images/torque-wrench-cad1.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
 <p style="text-align:center; font-style:italic;">CAD Model with Key Dimensions</p>
+
 
 ## Material Selection
 
 To choose my material, I started with the baseline to see why it failed. The M42 steel only deflected 0.421 in and had a crack-growth safety factor of 1.06 because of its low fracture toughness. Since δ = 2σL² / (3Eh) and the stress doesn't depend on L, I knew I needed a tougher material with a high allowable stress compared to its stiffness, and that I could lengthen the handle to get more deflection without raising the stress.
 
-Using Granta, I looked for a material that also had good corrosion resistance, recyclability, low cost and decent machinability. I chose 15-5PH stainless steel in the H1025 condition. It has high fracture toughness, excellent corrosion resistance and a low price, and it's recyclable. With this material, fatigue became the limiting requirement instead of crack growth. I put the properties into my MATLAB script and iterated the dimensions, ending with L = 22 in, h = 0.425 in and b = 0.45 in.
+Using Granta, I looked for a material that also had corrosion resistance, recyclability, low cost and decent machinability, the other factors we were told to account for. I chose 15-5PH stainless steel in the H1025 condition. It has high fracture toughness, excellent corrosion resistance, a low price, and it's recyclable. With this material, fatigue became the limiting requirement instead of crack growth. I put the properties into my MATLAB script and iterated the dimensions, ending with L = 22 in, h = 0.425 in and b = 0.45 in.
 
 The relevant mechanical properties from Granta are listed below (conservative ends of each range):
 
@@ -143,7 +147,7 @@ The relevant mechanical properties from Granta are listed below (conservative en
 | Normal stress along handle (x ≈ 0.5 in) | 43.3 ksi | 43.3 ksi | ≈ 0% |
 | Load point deflection | 1.121 in | 1.186 in | +5.8% |
  
-**Maximum normal stress:** The FEM maximum normal stress is 97.5 ksi in tension and −88.3 ksi in compression, at the sharp corners where the drive meets the handle. Just like the baseline, this is a stress concentration that beam theory doesn't capture. Since the corner is perfectly sharp, it is also a singularity, so the peak depends on the mesh. My final model used a finer mesh than the baseline, which is part of why the peak is higher here. Away from the corner, the FEM matches the hand calculation well: about 0.5 in from the drive center, the FEM gives 43.3 ksi, which matches σ = 6P(L − x) / (bh²) ≈ 43.3 ksi. Moving along the handle, the stress decreases (43.3 → 42.8 → 42.3 → 41.7 → 41.2 ksi) as the bending moment decreases. In a real wrench, a fillet at the drive-handle junction would bring the peak down to a finite value, and adding one would be the next design iteration.
+**Maximum normal stress:** The FEM maximum normal stress is 97.5 ksi in tension and −88.3 ksi in compression, again at the sharp corners where the drive meets the handle. My final model used a finer mesh than the baseline, which is part of why the peak is higher here. Away from the corner, the FEM matches the hand calculation well: ~0.5 in from the drive center, the FEM gives 43.3 ksi, which matches σ = 6P(L − x) / (bh²) ≈ 43.3 ksi. Moving along the handle, the stress decreases (43.3 → 42.8 → 42.3 → 41.7 → 41.2 ksi) as the bending moment decreases. In a real wrench, a fillet at the drive-handle junction would bring the peak down.
  
 **Load point deflection:** The FEM load point deflection is 1.186 in, about 6% higher than the hand calculation of 1.121 in, and it meets the 1 in requirement. Like the baseline, the FEM is higher because only the upper 0.4 in of the drive is fixed, so the drive and the material around it deform a little and let the root of the handle rotate.
  
@@ -151,7 +155,7 @@ The relevant mechanical properties from Granta are listed below (conservative en
 
 ## Weight, Cost and Environmental Factors
 
-My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because of the longer 22 in handle, but still light enough to handle comfortably. At $3.17/lb, the material cost is about $3.77, lower than the $6.26 of the M42 baseline. 15-5PH is recyclable, so the wrench can be reclaimed as stainless scrap at the end of its life. Its resistance to fresh-water corrosion is rated excellent, so the tool needs no plating or coating to resist rust in a shop environment. Its machinability is rated average, comparable to the baseline M42, so it can be produced with standard machining processes without the tooling cost and slow cutting speeds of a material like titanium.
+My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because of the longer 22 in handle, but still light enough to handle comfortably. At $3.17/lb, the material cost is about $3.77, lower than the $6.26 of the M42 baseline. 15-5PH is also recyclable! Its resistance to fresh-water corrosion is rated excellent, so the tool needs no plating or coating to resist rust in a shop environment. Its machinability is rated average, comparable to the baseline M42, so it can be produced with standard machining processes without the tooling cost of a material like titanium.
 
 | Factor | Value |
 |---|---|
@@ -168,7 +172,7 @@ My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because
 <details markdown="1">
 <summary><strong>1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</strong></summary>
  
-If I were actually going to sell this wrench, I'd think about a lot more than stress and deflection. For safety, I'd add a fillet where the drive meets the handle, since my FEM showed that's where the stress peaks. I'd also want the wrench to wear out in a noticeable way before it becomes unsafe. Economically, I'd look at the full manufacturing cost, including machining time, heat treatment, calibration for every wrench, and how the price compares to other torque wrenches. Environmentally, 15-5PH is recyclable, but I'd also consider the energy used in making and heat treating stainless steel, and I'd want the wrench to last a long time so it doesn't get thrown away. For aesthetics and ergonomics, I'd add a comfortable grip, make the wrench feel balanced, and give it a clean finish.
+If I were actually going to sell this wrench, I'd think about a lot more than stress and deflection. For safety, I'd add a fillet where the drive meets the handle, since my FEM showed that's where the stress peaks. I'd also want the wrench to wear out in a noticeable way before it becomes unsafe. Economically, I'd look at the full manufacturing cost and how the price compares to other torque wrenches. For aesthetics and ergonomics, I could add a comfortable grip.
  
 </details>
  
