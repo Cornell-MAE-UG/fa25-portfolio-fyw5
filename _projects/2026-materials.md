@@ -83,7 +83,7 @@ The FEM load point deflection of 0.465 in is about 10% higher than the hand calc
 
 # My Design
 
-My final design is a **15-5PH stainless steel (H1025)** handle with **L = 22 in, h = 0.425 in and b = 0.45 in**, as well as the same 3/8 in x 3/8 in driver, with drive height = 0.50 in, and clamped height = 0.40, and corner fillet radius = 0.05 in.
+My final design is a 15-5PH stainless steel (H1025) handle with L = 22 in, h = 0.425 in and b = 0.45 in, as well as the same 3/8 in x 3/8 in driver, with drive height = 0.50 in, and clamped height = 0.40, and corner fillet radius = 0.05 in.
 
 ## CAD Model
 
@@ -147,7 +147,7 @@ The relevant mechanical properties from Granta are listed below (conservative en
 | Normal stress along handle (x ≈ 0.5 in) | 43.3 ksi | 43.3 ksi | ≈ 0% |
 | Load point deflection | 1.121 in | 1.186 in | +5.8% |
  
-**Maximum normal stress:** The FEM maximum normal stress is 97.5 ksi in tension and −88.3 ksi in compression, again at the sharp corners where the drive meets the handle. My final model used a finer mesh than the baseline, which is part of why the peak is higher here. Away from the corner, the FEM matches the hand calculation well: ~0.5 in from the drive center, the FEM gives 43.3 ksi, which matches σ = 6P(L − x) / (bh²) ≈ 43.3 ksi. Moving along the handle, the stress decreases (43.3 → 42.8 → 42.3 → 41.7 → 41.2 ksi) as the bending moment decreases. In a real wrench, a fillet at the drive-handle junction would bring the peak down.
+**Maximum normal stress:** The FEM maximum normal stress is 97.5 ksi in tension and −88.3 ksi in compression, again at the sharp corners where the drive meets the handle. My final model used a finer mesh than the baseline, which is part of why the peak is higher here. Away from the corner, the FEM matches the hand calculation. ~0.5 in from the drive center, the FEM gives 43.3 ksi, which matches σ = 6P(L − x) / (bh²) ≈ 43.3 ksi. Moving along the handle, the stress decreases (43.3 → 42.8 → 42.3 → 41.7 → 41.2 ksi) as the bending moment decreases. In a real wrench, a fillet at the drive-handle junction would bring the maximum stress down.
  
 **Load point deflection:** The FEM load point deflection is 1.186 in, about 6% higher than the hand calculation of 1.121 in, and it meets the 1 in requirement. Like the baseline, the FEM is higher because only the upper 0.4 in of the drive is fixed, so the drive and the material around it deform a little and let the root of the handle rotate.
  
@@ -155,7 +155,7 @@ The relevant mechanical properties from Granta are listed below (conservative en
 
 ## Weight, Cost and Environmental Factors
 
-My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because of the longer 22 in handle, but still light enough to handle comfortably. At $3.17/lb, the material cost is about $3.77, lower than the $6.26 of the M42 baseline. 15-5PH is also recyclable! Its resistance to fresh-water corrosion is rated excellent, so the tool needs no plating or coating to resist rust in a shop environment. Its machinability is rated average, comparable to the baseline M42, so it can be produced with standard machining processes without the tooling cost of a material like titanium.
+My final design weighs 1.19 lb, about 15% more than the 1.04 lb baseline because of the longer 22 in handle, but still light enough to handle comfortably. At $3.17/lb, the material cost is about $3.77, lower than the $6.26 of the M42 baseline. 15-5PH is also recyclable! Its resistance to fresh-water corrosion is rated excellent, so the tool needs no plating to resist rust. Its machinability is rated average, comparable to the M42 steel, so it can be produced with standard machining processes without the tooling cost of a material like titanium.
 
 | Factor | Value |
 |---|---|
