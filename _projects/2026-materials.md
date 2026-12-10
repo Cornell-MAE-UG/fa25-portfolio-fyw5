@@ -42,17 +42,20 @@ First, I did hand calculations to find a material and geometry that meets the fo
 
 ### Hand Calculations
 
-First, I did the hand calculations for the baseline design, which was an M42 steel handle with dimensions L = 16 in, h = 0.45 in and b = 0.5 in. I solved for the maximum normal stress and load point deflection using a MATLAB script:
+First, I did the hand calculations for the baseline design, which was an M42 steel handle with dimensions L = 16 in, h = 0.45 in and b = 0.5 in. I solved for the maximum normal stress and load point deflection. I then checked my work using a MATLAB script:
+
+![Baseline Hand Calcs]({{ "/assets/images/baseline-handcalcs.png" | relative_url }}){: style="max-width:100%; width:500px; height:auto; display:block; margin:0 auto;"}
+<p style="text-align:center; font-style:italic;">Baseline Hand Calculation Results</p>
 
 ![Baseline MATLAB Output]({{ "/assets/images/baseline-matlab-output.png" | relative_url }}){: style="max-width:100%; width:500px; height:auto; display:block; margin:0 auto;"}
-<p style="text-align:center; font-style:italic;">Baseline Hand Calculation Results</p>
+<p style="text-align:center; font-style:italic;">Baseline Hand Calculation MATLAB Results</p>
 
 As seen in the results, the baseline fails in deflection and in the safety factor for crack growth. The notable results are:
 
 - **Load point deflection:** 0.421 in
 - **Max normal stress:** 35.56 ksi
 
-### FEM (ANSYS)
+### ANSYS FEM
 
 To analyze further, I imported the baseline model into ANSYS. The upper 0.4 in of the drive was fixed, and a lateral force of P = 600/16 = 37.5 lbf was applied at L = 16 in.
 
@@ -124,16 +127,7 @@ The relevant mechanical properties from Granta are listed below (conservative en
 | Crack growth safety factor | 1.06 ✗ | 5.13 ✓ | ≥ 2 |
 | Fatigue safety factor | 4.22 ✓ | 1.65 ✓ | ≥ 1.5 |
 
-## Loads and Boundary Conditions
-
-![Loads and Boundary Conditions]({{ "/assets/images/final-fem-loads-bcs.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
-<p style="text-align:center; font-style:italic;">Loads and Boundary Conditions</p>
-
-- **Fixed support:** zero displacement on the upper 0.4 in of the drive
-- **Force:** P = 600/22 = 27.27 lbf applied laterally on the end face of the handle, 22 in from the drive center
-
 ## FEM Results
-
 
 ![Loads and Boundary Conditions]({{ "/assets/images/final-fem-loads-bcs.png" | relative_url }}){: style="max-width:100%; width:700px; height:auto; display:block; margin:0 auto;"}
 <p style="text-align:center; font-style:italic;">Loads and Boundary Conditions</p>
