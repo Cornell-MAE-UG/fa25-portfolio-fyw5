@@ -6,6 +6,16 @@ description: "MAE 3270 - Mechanics of Engineering Materials"
 technologies: [MATLAB, Autodesk Fusion, ANSYS, Granta EduPack]
 image: "/assets/images/torque-wrench-cad.png"
 ---
+<style>
+table { border-collapse: collapse; margin: 1.2em auto; }
+th, td { border: 1px solid #cfd4dc; padding: 8px 14px; text-align: left; }
+th { background: #eef1f5; font-weight: 700; }
+tr:nth-child(even) td { background: #f8f9fb; }
+details { border: 1px solid #cfd4dc; border-radius: 6px; padding: 0.6em 1em; margin: 0.8em 0; }
+details[open] summary { margin-bottom: 0.6em; }
+summary { cursor: pointer; }
+</style>
+
 ## Table of Contents
 - [Overview](#overview) — Project goals and design requirements
 - [Baseline Design](#baseline-design) — Hand calculations and FEM of the provided M42 steel design
@@ -196,7 +206,7 @@ su = 143.E3;                            % yield strength, ductile material (psi)
 KIC = 90.2E3;                           % fracture toughness (psi sqrt(in)), low end
 sfatigue = 73.E3;                       % fatigue strength est from graph
 rho = 0.283;                            % pound per cubic inch, avg
-cost = 3.17;                            % dollars per pound, avf
+cost = 3.17;                            % dollars per pound, avg
 recyclable = 'yes';                     % from database
 fresh_water_resistance = 'excellent';   % from database
 machinability = 'average';              % from database
