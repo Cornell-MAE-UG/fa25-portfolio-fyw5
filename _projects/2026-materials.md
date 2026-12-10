@@ -96,11 +96,7 @@ My final design is a **15-5PH stainless steel (H1025)** handle with **L = 22 in,
 
 ## Material Selection
 
-To choose my material, I started with the baseline to see why it failed. The M42 steel only deflected 0.421 in and had a crack-growth safety factor of 1.06 because of its low fracture toughness. Since
-
-$$\delta = \frac{2\sigma L^2}{3Eh}$$
-
-and the stress doesn't depend on L, I knew I needed a tougher material with a high allowable stress compared to its stiffness, and that I could lengthen the handle to get more deflection without raising the stress.
+To choose my material, I started with the baseline to see why it failed. The M42 steel only deflected 0.421 in and had a crack-growth safety factor of 1.06 because of its low fracture toughness. Since $$\sigma = \frac{6P(L-x)}{bh^2}$$ and the stress doesn't depend on L, I knew I needed a tougher material with a high allowable stress compared to its stiffness, and that I could lengthen the handle to get more deflection without raising the stress.
 
 Using Granta, I looked for a material that also had good corrosion resistance, recyclability, low cost and decent machinability. I chose 15-5PH stainless steel in the H1025 condition. It has high fracture toughness, excellent corrosion resistance and a low price, and it's recyclable. With this material, fatigue became the limiting requirement instead of crack growth. I put the properties into my MATLAB script and iterated the dimensions, ending with L = 22 in, h = 0.425 in and b = 0.45 in.
 
