@@ -40,7 +40,7 @@ The requirements are:
 
 ### Hand Calculations
 
-First, I did the hand calculations for the baseline design, which was an M42 steel handle with dimensions L = 16 in, h = 0.45 in and b = 0.5 in. I solved for the maximum normal stress and load point deflection. I then checked my work using a MATLAB script:
+First, I did the hand calculations for the baseline design, which was an M42 steel handle with dimensions L = 16 in, h = 0.45 in and b = 0.5 in. I solved for the maximum normal stress and load point deflection by modeling the handle as a cantilever beam perfectly clamped at the drive center, with the torque applied as a single force P = M/L at a distance L from the drive. I used Euler–Bernoulli beam theory, which assumes small deflections, plane sections that stay plane, and no shear deformation. I treated the handle as a uniform rectangular cross-section bending in the plane of its width, ignoring the drive. I also assumed the material was linear elastic, isotropic and homogeneous, and used the given strength of 370 ksi as the failure criterion. I then checked my work using a MATLAB script:
 
 ![Baseline Hand Calcs]({{ "/assets/images/baseline-handcalcs.png" | relative_url }}){: style="max-width:100%; width:500px; height:auto; display:block; margin:0 auto;"}
 <p style="text-align:center; font-style:italic;">Baseline Hand Calculation Results</p>
