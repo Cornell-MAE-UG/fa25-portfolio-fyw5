@@ -43,9 +43,6 @@ Up to this point, our team had been looking at the open-loop system, which shows
 1. Programming commands that set the roll speed, heading (in degrees), and duration
 2. Controller mode, using an on-screen joystick in the Sphero Play app
 
-![Sphero Play Controller App]({{ "/assets/images/sphero-joystick.png" | relative_url }}){: style="max-width:100%; width:300px; height:auto; display:block; margin:0 auto;"}
-<p style="text-align:center; font-style:italic;">Sphero Play Controller App</p>
-
 In both modes, the Sphero is open-loop for position. The programming commands only set speed, heading, and time, so the distance traveled is never measured or corrected. In controller mode, the joystick only sets the direction, so the Sphero doesn't know where the user wants it to end up and can't correct for it. Instead, the feedback comes from the user, who watches the Sphero and steers it in real time.
 
 However, the **velocity** of the Sphero can be modeled as a closed-loop system. The Sphero has motor encoders that measure how fast and how far the wheels have turned, and an IMU on the circuit board that measures the orientation and carriage tilt.
